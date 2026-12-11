@@ -16,6 +16,12 @@ src/
 └── repository/     # データアクセス（core に依存）
 ```
 
+## docs/
+
+| ファイル | 内容 |
+|---|---|
+| `docs/private-package-pat.md` | private 依存の PAT 注入手順（正本）。英語参照版は `docs/private-package-pat-en.md`。README・README-jp から参照される |
+
 ## Dependencies
 
 | ファイル | 依存先 | 備考 |
