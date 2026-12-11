@@ -1,3 +1,8 @@
+---
+description: AI ツール向けの共通コンテキスト。このクローズド Python アプリケーションテンプレートで、参照順序・プロジェクト概要・コーディング規則・憲章の適用・AI の振る舞い・禁止事項を定める。セッション開始時に読む。
+read_when: セッション開始時、およびプロジェクト固有のルールを確認・追記するとき。
+---
+
 # AI_CONTEXT.md
 
 このファイルは Claude Code・GitHub Copilot など AI ツールがセッション開始時に参照する唯一のコンテキストファイルです。
@@ -11,6 +16,7 @@ AI はセッション開始時に以下の順序でドキュメントを参照�
 3. **docs/architecture.md**（モジュール・コンポーネント構造）— 詳細が必要な場合のみ
 4. **docs/file-map.md**（ファイルレベルの依存関係）— 詳細が必要な場合のみ
 5. **docs/specification.md**（機能仕様・データフロー）— 詳細が必要な場合のみ
+6. **docs/development-rules.md**（タスク別の手順・レビュー観点・pre-commit・CI）— コード変更・テスト作成・レビューの前に読む
 
 ---
 
@@ -38,6 +44,7 @@ CI（GitHub Actions）は push / PR のたびに実行する。
 ├── src/              # ソースコード（core / api / repository）
 ├── docs/
 │   ├── architecture.md
+│   ├── development-rules.md
 │   ├── specification.md
 │   ├── file-map.md
 │   ├── ui-design.md
@@ -121,15 +128,9 @@ API → Service → Repository → Storage
 2. 特定したファイル（1〜2件）のみを読む
 3. 参照後にユーザーへ提案・確認を行う
 
-#### Charter Lookup
+### Hooks and CI
 
-不明点が憲章に関係する場合は**全ファイルを検索せず**、以下の手順で参照する:
-
-1. `docs/dev-charter/CHARTER_INDEX.md` を読み、該当トピックのファイルを特定する
-2. 特定したファイル（原則 1〜2 件）のみを読む
-3. 参照後にユーザーへ提案・確認を行う
-
-推測で断定せず、憲章を参照してからユーザーに提案・質問する。
+pre-commit の自動チェックと CI パイプラインは [docs/development-rules.md](docs/development-rules.md) を参照。
 
 ### Monetization
 
@@ -139,33 +140,6 @@ API → Service → Repository → Storage
 
 - `docs/` は人間・AI 共用の仕様書。AI も更新できるが、仕様・設計判断の変更はユーザーの依頼または提案への承認を経て記述する
 - `docs/dev-charter/` 配下のファイルは **直接編集しない**。変更が必要な場合は dev-charter リポジトリ本体に Issue を立て、`git subtree pull` でアップデートを取り込む
-
-### Security Hooks (pre-commit)
-
-セットアップ手順は `docs/dev-charter/SECURITY_POLICY.md` の「Setup Steps」を参照。
-
-以下が自動チェックされる：
-
-| チェック | ツール |
-|---|---|
-| シークレット漏洩検知 | gitleaks |
-| SSH 秘密鍵検知 | detect-private-key |
-| `.env` ファイルのコミットブロック | detect-dotenv（local hook） |
-| ローカル絶対パスのハードコード禁止 | no-hardcoded-local-paths |
-| 500KB 超えファイルブロック | check-added-large-files |
-| YAML/JSON 構文チェック | check-yaml / check-json |
-| Shell スクリプト検証 | shellcheck |
-| Markdown セクションヘッダの言語検証 | check-markdown-heading-language |
-
-### CI Pipeline
-
-```
-security（pre-commit） / lint（ruff check / ruff format --check / mypy） / test（pytest）
-  → build（インストール可能性確認） → gate（Required Checks）
-```
-
-docs-only の変更では `lint`/`test`/`build` は自動スキップされる（`changes` job が判定）。
-`gate`（`Required Checks`）が Branch Protection の必須ステータスチェック。全て通過しないと PR はマージ不可。
 
 ---
 
@@ -186,43 +160,6 @@ gh issue create --title "..." --body "..." --assignee @me
 ```
 
 > `@me` はトークンのオーナーに解決されるため、ユーザー名のハードコードは不要。
-
----
-
-## Task Templates
-
-### Bug Fix
-
-1. 再現確認
-2. エラーログ・スタックトレースを全文確認してから原因分析
-3. 原因特定（推測で修正しない。必要なら既存コードを確認）
-4. 修正方針を説明してから実装
-5. 最小修正
-6. テスト追加
-
-### Feature Implementation
-
-1. `docs/specification.md` 確認
-2. `docs/architecture.md` 確認
-3. 最小変更で実装
-4. テスト追加
-
-### Writing Tests
-
-1. テスト対象の仕様を `docs/specification.md` で確認
-2. 正常系・異常系・境界値を洗い出す
-3. fixture は `tests/conftest.py` に定義
-4. モックは Protocol ベースで注入する
-5. テスト名は `test_<対象>_<条件>_<期待結果>` の形式
-
----
-
-## Review Checklist
-
-- 仕様準拠
-- テスト存在
-- 可読性
-- 依存関係問題なし
 
 ---
 

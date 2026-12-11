@@ -1,3 +1,8 @@
+---
+description: File-level dependency map for the application created from this closed Python template: a source tree sketch and a dependency table to fill in after the first code exploration. Read it to find what depends on a file, and update it when exploration shows it is missing or stale.
+read_when: locating which files import or call a module, or after exploring the code
+---
+
 # File Map
 
 ファイルレベルの依存関係マップ。初回探索後に追記していく運用。
