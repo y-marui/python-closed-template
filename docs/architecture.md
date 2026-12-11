@@ -1,3 +1,8 @@
+---
+description: Template placeholder for the module and component structure of an application created from this closed Python template: layer dependency direction and a module table to fill in. Read it before implementing features that touch module boundaries.
+read_when: implementing a feature, or checking module and component structure
+---
+
 # Architecture
 
 モジュール・コンポーネント間の依存関係とエントリーポイントを記述する。
