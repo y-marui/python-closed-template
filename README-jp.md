@@ -127,7 +127,6 @@ make all   # lint + 型チェック + テストを一括実行
 ├── docs/
 │   ├── specification.md  # システム仕様（人間が書く）
 │   ├── architecture.md   # アーキテクチャ設計（人間が書く）
-│   ├── file-map.md       # ファイルレベルの依存関係
 │   ├── ui-design.md      # UI 設計（UI がない場合は「該当なし」）
 │   └── dev-charter/      # 開発憲章（git subtree）
 ├── scripts/              # pre-commit フック・ブランチ作成スクリプト
@@ -156,7 +155,6 @@ make all   # lint + 型チェック + テストを一括実行
 | [README_TEMPLATE.md](README_TEMPLATE.md) | プロジェクト化後の README 雛形（英語参照版） |
 | [docs/specification.md](docs/specification.md) | システム仕様 |
 | [docs/architecture.md](docs/architecture.md) | アーキテクチャ設計 |
-| [docs/file-map.md](docs/file-map.md) | ファイルレベルの依存関係 |
 | [docs/ui-design.md](docs/ui-design.md) | UI 設計 |
 | [docs/private-package-pat.md](docs/private-package-pat.md) | private パッケージ用 PAT の設定（英語参照版: [private-package-pat-en.md](docs/private-package-pat-en.md)） |
 | [AI_CONTEXT.md](AI_CONTEXT.md) | AI コンテキスト（AI セッション開始時に参照） |

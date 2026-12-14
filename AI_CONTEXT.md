@@ -14,10 +14,9 @@ AI はセッション開始時に以下の順序でドキュメントを参照�
 1. **AI_CONTEXT.md**（本ファイル：AI固有の指示・guardrails）
 2. **README.md**（概要・セットアップ）
 3. **docs/architecture.md**（モジュール・コンポーネント構造）— 詳細が必要な場合のみ
-4. **docs/file-map.md**（ファイルレベルの依存関係）— 詳細が必要な場合のみ
-5. **docs/specification.md**（機能仕様・データフロー）— 詳細が必要な場合のみ
-6. **docs/development-rules.md**（タスク別の手順・レビュー観点・pre-commit・CI）— コード変更・テスト作成・レビューの前に読む
-7. **docs/private-package-pat.md**（private 依存の PAT 注入手順）— private 依存・CI の認証を扱うときのみ
+4. **docs/specification.md**（機能仕様・データフロー）— 詳細が必要な場合のみ
+5. **docs/development-rules.md**（タスク別の手順・レビュー観点・pre-commit・CI）— コード変更・テスト作成・レビューの前に読む
+6. **docs/private-package-pat.md**（private 依存の PAT 注入手順）— private 依存・CI の認証を扱うときのみ
 
 ---
 
@@ -47,7 +46,6 @@ CI（GitHub Actions）は push / PR のたびに実行する。
 │   ├── architecture.md
 │   ├── development-rules.md
 │   ├── specification.md
-│   ├── file-map.md
 │   ├── ui-design.md
 │   ├── private-package-pat.md
 │   └── dev-charter/  # 開発憲章（参照元）
