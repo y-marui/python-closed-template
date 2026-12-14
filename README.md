@@ -127,7 +127,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development flow, branching strat
 ├── docs/
 │   ├── specification.md  # System specification (written by humans)
 │   ├── architecture.md   # Architecture design (written by humans)
-│   ├── file-map.md       # File-level dependencies
 │   ├── ui-design.md      # UI design ("N/A" if there is no UI)
 │   └── dev-charter/      # Development charter (git subtree)
 ├── scripts/              # pre-commit hook and branch-creation scripts
@@ -156,7 +155,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development flow, branching strat
 | [README_TEMPLATE.md](README_TEMPLATE.md) | README template for new projects (English reference) |
 | [docs/specification.md](docs/specification.md) | System specification |
 | [docs/architecture.md](docs/architecture.md) | Architecture design |
-| [docs/file-map.md](docs/file-map.md) | File-level dependencies |
 | [docs/ui-design.md](docs/ui-design.md) | UI design |
 | [docs/private-package-pat-en.md](docs/private-package-pat-en.md) | Private package PAT configuration (Japanese canonical: [private-package-pat.md](docs/private-package-pat.md)) |
 | [AI_CONTEXT.md](AI_CONTEXT.md) | AI context (read at the start of an AI session) |
