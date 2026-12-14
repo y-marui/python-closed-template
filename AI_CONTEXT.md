@@ -118,7 +118,9 @@ API → Service → Repository → Storage
 3. **開発憲章**（`docs/dev-charter/`）
 4. **グローバルコンテキスト**
 
-### How to Reference the Charter
+### Charter Lookup
+
+憲章参照: `docs/dev-charter/CHARTER_INDEX.md` でトピックを特定してから該当ファイルのみ読む
 
 不明点が憲章（`docs/dev-charter/`）に関係する場合は全ファイルを検索せず、以下の手順で参照する：
 
